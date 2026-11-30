@@ -1,0 +1,92 @@
+	bscs26071_ICT_log.txt
+# ICT Lab 13 – Work Log
+
+**Name:** Ali Hussain Raza  
+**Roll Number:** BSCS26071  
+**Section:** BSCS A  
+**Course:** Introduction to ICT
+
+ Task 7: PDF Processing and Embeddings
+
+**What I did:** Uploaded the provided PDF file, extracted its text, divided the text into smaller chunks and generated embeddings.
+
+**Settings:** PDF: grokking-deep-learning.pdf
+
+**Problems and fixes:** I faced some problems while creating and processing embeddings. I checked the code and corrected the errors.
+
+**Result:** Text was divided into chunks and embeddings were generated.
+ Task 8: Create the PDF Chatbot
+
+**What I did:** Created a chatbot that uses information from the PDF to answer questions.
+
+**System Prompt:**
+You are an intelligent PDF Chatbot. Your job is to answer users' questions using the information provided in the PDF document. Always search the provided PDF context. Give accurate and relevant answers. Never invent information. If the answer is not available in the PDF, say that it was not found. Explain difficult topics in simple English. Answer clearly and concisely.
+
+**Problems and fixes:** Some answers were not found because the chatbot could not retrieve relevant information from the index.
+
+**Result:** The chatbot was created and tested.
+
+ Task 9: Test Three Chunk Setups
+
+Setup A – Small
+
+- Chunk size: 200
+- Chunk overlap: 20
+- Index name: bscs26071-chunk200
+
+**What I did:** Created chunks and embeddings using the small chunk setup.
+
+**Problems and fixes:** The Pinecone index initially showed zero vectors. I checked the chunks, embeddings and vectors to identify the problem.
+
+**Result:** Setup A requires final verification.
+
+ Setup B – Medium
+
+- Chunk size: 500
+- Chunk overlap: 50
+- Index name: bscs26071-chunk500
+
+**What I did:** Created embeddings and uploaded vectors to Pinecone.
+
+**Problems and fixes:** Checked the index and tested chatbot responses.
+
+**Result:** The chatbot returned answers.
+
+Setup C – Large
+
+- Chunk size: 1000
+- Chunk overlap: 100
+- Index name: bscs26071-chunk1000
+
+**What I did:** Created embeddings and uploaded vectors to Pinecone.
+
+**Problems and fixes:** Checked the index and tested chatbot responses.
+
+**Result:** The chatbot returned answers.
+
+## Task 10: Compare the Results
+
+**What I did:** Compared the three chunk setups based on their chunk sizes and chatbot responses.
+
+**Settings:** Small (200/20), Medium (500/50), Large (1000/100).
+
+**Result:** Medium and Large setups returned chatbot answers. Small setup needed further verification.
+ Task 11: Secure and Save the Notebook
+
+**What I did:** Checked the notebook for API keys and prepared it for saving.
+
+**Problems and fixes:** API keys must be replaced with safe placeholders before sharing the notebook.
+
+**Result:** Prepared the notebook for submission without exposing API keys.
+
+ Additional Work
+
+**Groq:** Used the Groq service for chatbot responses.
+
+**Cloudflare:** Used the Cloudflare embedding API to generate embeddings.
+
+**Pinecone:** Created vector indexes and stored embeddings for retrieval.
+
+**GitHub:** Prepared the project files for uploading to the repository.
+
+**Final Testing:** Tested the chatbot using questions about the PDF. Medium and Large setups returned answers. Small setup still needed final verification.
