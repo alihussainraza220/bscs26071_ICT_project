@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        #chat {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #dbeafe;
+            text-align: right;
+        }
+
+        .bot {
+            background: #eeeeee;
+            text-align: left;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        #input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>PDF Chatbot</h1>
+
+        <div id="chat"></div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="input"
+                placeholder="Ask a question about your PDF..."
+            >
+            <button id="send">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chat = document.getElementById("chat");
+        const input = document.getElementById("input");
+        const button = document.getElementById("send");
+
+        const sessionId = crypto.randomUUID();
+
+        function addMessage(text, who) {
+            const div = document.createElement("div");
+            div.className = "message " + who;
+            div.textContent = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            return div;
+        }
+
+        async function send() {
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, "user");
+            input.value = "";
+            button.disabled = true;
+
+            const reply = addMessage("Thinking...", "bot");
+
+            try {
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: sessionId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error " + response.status);
+                }
+
+                const data = await response.json();
+                reply.textContent = data.answer;
+
+            } catch (error) {
+                reply.textContent = "Error: " + error.message;
+            }
+
+            button.disabled = false;
+            input.focus();
+        }
+
+        button.addEventListener("click", send);
+
+        input.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                send();
+            }
+        });
+    </script>
+
+</body>
+</html>
