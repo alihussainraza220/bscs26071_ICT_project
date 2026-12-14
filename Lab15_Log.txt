@@ -1,0 +1,33 @@
+# Lab 15 – Handwritten Lab Log
+
+**Project:** ICT Chatbot Project  
+**Name:** Ali Hussain Raza  
+**Roll Number:** BSCS26071
+
+### 1. Work Performed
+In Lab 15, I improved the frontend design of my Lab 14 chatbot using Antigravity AI. I created a modern and user-friendly interface with a sidebar, chat area, input box, and suggested questions.
+
+### 2. Instructions Given to Antigravity
+I asked Antigravity to:
+- Improve the chatbot's frontend design.
+- Create a clean and responsive interface.
+- Separate HTML, CSS, and JavaScript files.
+- Keep the existing backend functionality unchanged.
+
+### 3. My Manual Changes
+After generating the design, I reviewed the frontend and made at least three manual changes to improve its appearance and usability.
+
+### 4. Problems Faced and Solutions
+Initially, CSS and JavaScript were not loading correctly because the backend was not configured to serve separate static files. To solve this issue without modifying the backend, I integrated the CSS and JavaScript into `index.html`.
+
+I also tested the chatbot locally to ensure that it displayed answers correctly.
+
+### 5. GitHub and Deployment
+I uploaded the frontend files to GitHub using Git commands. I also created an AI Usage Report and pushed it to the repository.
+
+Finally, I deployed my chatbot on Vercel and tested the live website.
+
+### 6. Learning Outcome
+Through this lab, I learned how to improve frontend design using AI tools, manually edit generated code, use GitHub for version control, and deploy a web application using Vercel.
+
+**Conclusion:** Lab 15 helped me understand the complete process of improving, testing, and deploying my ICT chatbot project.
