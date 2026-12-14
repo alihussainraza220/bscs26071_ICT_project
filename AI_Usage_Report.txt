@@ -1,0 +1,11 @@
+# AI Usage Report – Labs 13, 14 and 15
+
+**Lab 13:** AI tools were used for guidance, understanding concepts, and troubleshooting errors. I reviewed and tested the work myself.
+
+**Lab 14:** AI assistance was used to develop and debug the RAG chatbot using FastAPI, Groq, Pinecone, and Cloudflare. I tested the chatbot and verified its responses.
+
+**Lab 15:** Antigravity was used to help design and improve the chatbot frontend. I reviewed the generated changes and made at least three manual design changes myself. I also deployed the project using Vercel.
+
+**My Contribution:** I managed the project, reviewed the code, fixed issues, tested the chatbot locally and online, and handled GitHub commits and deployment.
+
+**Conclusion:** AI tools supported my learning and development, but I reviewed, tested, and completed the project myself.
